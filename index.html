@@ -12,7 +12,11 @@ input { font-family: inherit; }
 
 .header { background: #fff; border-bottom: 1px solid #e5e5e3; padding: 14px 16px 10px; position: sticky; top: 0; z-index: 10; }
 .header-sub { font-size: 11px; color: #888; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
-.header-title { font-size: 21px; font-weight: 600; }
+.header-title { font-size: 21px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
+.sync-status { font-size: 12px; font-weight: 400; }
+.sync-ok { color: #1D9E75; }
+.sync-saving { color: #BA7517; }
+.sync-error { color: #A32D2D; }
 
 .tabs { background: #fff; border-bottom: 1px solid #e5e5e3; display: flex; position: sticky; top: 57px; z-index: 9; }
 .tab { flex: 1; padding: 11px 0; border: none; background: transparent; font-size: 14px; color: #888; border-bottom: 2px solid transparent; }
@@ -28,22 +32,38 @@ input { font-family: inherit; }
 .session-title { font-size: 16px; font-weight: 600; }
 .today-badge { font-size: 12px; color: #1D9E75; font-weight: 600; }
 
+.legend { display: flex; gap: 14px; padding: 8px 16px; background: #fff; border-bottom: 1px solid #e5e5e3; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #888; }
+
 .content { padding: 16px; }
+
+.loading-screen { text-align: center; padding: 80px 20px; color: #888; }
+.loading-spinner { width: 32px; height: 32px; border: 3px solid #e5e5e3; border-top-color: #1D9E75; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error-banner { background: #FCEBEB; border: 1px solid #F7C1C1; border-radius: 10px; padding: 12px 14px; margin: 16px; font-size: 13px; color: #A32D2D; }
 
 .card { background: #fff; border-radius: 12px; border: 1px solid #e5e5e3; margin-bottom: 10px; overflow: hidden; }
 .card-header { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+.card-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
 .card-name { font-weight: 600; font-size: 15px; }
-.card-meta { font-size: 13px; color: #888; margin-top: 3px; }
+.card-meta { font-size: 13px; color: #888; }
 .card-meta b { color: #1a1a1a; font-weight: 600; }
 .card-body { padding: 0 14px 14px; }
-.chevron { color: #888; font-size: 14px; margin-left: 8px; }
+.chevron { color: #888; font-size: 14px; margin-left: 8px; flex-shrink: 0; }
 
-.pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 6px; display: inline-block; }
+.pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; display: inline-block; }
 .pill-ss { background: #E1F5EE; color: #085041; }
 .pill-bw { background: #EEEDFE; color: #3C3489; }
 .pill-circuit { background: #FAEEDA; color: #633806; }
 
-.load-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; color: #888; }
+.last-week-row { background: #f8f8f6; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; border-left: 3px solid #e0e0de; }
+.last-week-label { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; font-weight: 600; }
+.last-week-sets { font-size: 13px; color: #555; display: flex; flex-wrap: wrap; gap: 6px; }
+.last-week-set { background: #ededeb; border-radius: 5px; padding: 2px 7px; font-size: 12px; color: #444; }
+.last-week-none { font-size: 13px; color: #bbb; font-style: italic; }
+
+.load-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; color: #888; flex-wrap: wrap; }
 .load-row b { color: #1a1a1a; }
 .edit-btn { padding: 3px 10px; border-radius: 6px; border: 1px solid #ddd; background: transparent; font-size: 12px; color: #888; }
 .set-load-input { width: 70px; padding: 4px 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 13px; }
@@ -56,7 +76,8 @@ input { font-family: inherit; }
 .set-input { width: 68px; padding: 5px 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; text-align: center; }
 .bw-box { width: 68px; text-align: center; font-size: 13px; color: #888; padding: 5px 0; background: #f5f5f3; border-radius: 6px; }
 .log-btn { flex: 1; padding: 7px 0; border-radius: 6px; border: none; background: #1D9E75; color: #fff; font-size: 13px; font-weight: 600; }
-.log-btn.saved { background: #0F6E56; opacity: 0.9; }
+.log-btn.saved { background: #0F6E56; }
+.log-btn.saving { background: #BA7517; }
 
 .note-box { font-size: 12px; color: #888; background: #f5f5f3; border-radius: 6px; padding: 6px 10px; margin-bottom: 10px; }
 .info-box { background: #fff; border-radius: 12px; border: 1px solid #e5e5e3; padding: 16px; }
@@ -85,7 +106,10 @@ input { font-family: inherit; }
 
 <div class="header">
   <div class="header-sub">Block 1 · Apr 7 – May 4</div>
-  <div class="header-title">Riley's Tracker</div>
+  <div class="header-title">
+    Riley's Tracker
+    <span class="sync-status sync-ok" id="sync-status">● Synced</span>
+  </div>
 </div>
 
 <div class="tabs">
@@ -94,33 +118,39 @@ input { font-family: inherit; }
   <button class="tab" onclick="switchTab('prs')">PRs</button>
 </div>
 
-<div id="tab-today"></div>
+<div id="tab-today"><div class="loading-screen"><div class="loading-spinner"></div><div>Loading your data...</div></div></div>
 <div id="tab-history" style="display:none"></div>
 <div id="tab-prs" style="display:none"></div>
 
 <script>
+// ============================================================
+// PASTE YOUR APPS SCRIPT URL HERE after deploying
+// ============================================================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5mGdn_Aryo2Xbg62R8EsX4-GTnxc3nbyJlWwjfV_hjN7-XEHLxWRC4FrcPe2358qy/exec";
+// ============================================================
+
 const PROGRAM = {
   days: [
     {
       id: "mon", label: "Monday", title: "Upper Push",
       exercises: [
-        { id: "bench", name: "Barbell Bench Press", sets: 4, reps: "8–10", load: 135 },
-        { id: "inc_db", name: "Incline DB Press", sets: 3, reps: "10–12", load: 55, note: "each" },
-        { id: "db_shoulder", name: "Seated DB Shoulder Press", sets: 3, reps: "10–12", load: 45, note: "each" },
-        { id: "lat_raise", name: "Cable Lateral Raise", sets: 3, reps: "12–15", load: 10, superset: true },
-        { id: "tricep", name: "Tricep Rope Pushdown", sets: 3, reps: "12–15", load: 40, superset: true },
+        { id: "bench", name: "Barbell Bench Press", sets: 4, reps: "8–10", repLow: 8, repHigh: 10, load: 135 },
+        { id: "inc_db", name: "Incline DB Press", sets: 3, reps: "10–12", repLow: 10, repHigh: 12, load: 55, note: "each" },
+        { id: "db_shoulder", name: "Seated DB Shoulder Press", sets: 3, reps: "10–12", repLow: 10, repHigh: 12, load: 45, note: "each" },
+        { id: "lat_raise", name: "Cable Lateral Raise", sets: 3, reps: "12–15", repLow: 12, repHigh: 15, load: 10, superset: true },
+        { id: "tricep", name: "Tricep Rope Pushdown", sets: 3, reps: "12–15", repLow: 12, repHigh: 15, load: 40, superset: true },
         { id: "abs_mon", name: "Ab Wheel / Plank", sets: 3, reps: "10 / 30s", load: 0, bw: true },
       ]
     },
     {
       id: "tue", label: "Tuesday", title: "Lower Body — Squat Focus",
       exercises: [
-        { id: "squat", name: "Barbell Back Squat", sets: 4, reps: "8–10", load: 135 },
-        { id: "rdl", name: "Romanian Deadlift", sets: 3, reps: "10–12", load: 135 },
-        { id: "leg_press", name: "Leg Press", sets: 3, reps: "10–12", load: 180 },
-        { id: "lunges", name: "Walking Lunges", sets: 3, reps: "12 each", load: 30, note: "each", superset: true },
-        { id: "leg_curl", name: "Leg Curl", sets: 3, reps: "12–15", load: 50, superset: true },
-        { id: "calf", name: "Calf Raises", sets: 3, reps: "15–20", load: 100 },
+        { id: "squat", name: "Barbell Back Squat", sets: 4, reps: "8–10", repLow: 8, repHigh: 10, load: 135 },
+        { id: "rdl", name: "Romanian Deadlift", sets: 3, reps: "10–12", repLow: 10, repHigh: 12, load: 135 },
+        { id: "leg_press", name: "Leg Press", sets: 3, reps: "10–12", repLow: 10, repHigh: 12, load: 180 },
+        { id: "lunges", name: "Walking Lunges", sets: 3, reps: "12 each", repLow: 12, repHigh: 12, load: 30, note: "each", superset: true },
+        { id: "leg_curl", name: "Leg Curl", sets: 3, reps: "12–15", repLow: 12, repHigh: 15, load: 50, superset: true },
+        { id: "calf", name: "Calf Raises", sets: 3, reps: "15–20", repLow: 15, repHigh: 20, load: 100 },
       ]
     },
     {
@@ -130,27 +160,27 @@ const PROGRAM = {
     {
       id: "thu", label: "Thursday", title: "Upper Pull",
       exercises: [
-        { id: "pullups", name: "Pull-Ups", sets: 4, reps: "6–8", load: 0, bw: true, note: "Add 5 lbs via belt when hitting 8 clean across all sets" },
-        { id: "bb_row", name: "Barbell Bent-Over Row", sets: 4, reps: "8–10", load: 115 },
-        { id: "cable_row", name: "Seated Cable Row", sets: 3, reps: "10–12", load: 100 },
-        { id: "face_pull", name: "Face Pulls", sets: 3, reps: "15", load: 30, superset: true },
-        { id: "db_curl", name: "DB Bicep Curl", sets: 3, reps: "12–15", load: 30, note: "each", superset: true },
-        { id: "hammer", name: "Hammer Curls", sets: 2, reps: "12–15", load: 25, note: "each" },
+        { id: "pullups", name: "Pull-Ups", sets: 4, reps: "6–8", repLow: 6, repHigh: 8, load: 0, bw: true, note: "Add 5 lbs via belt when hitting 8 clean across all sets" },
+        { id: "bb_row", name: "Barbell Bent-Over Row", sets: 4, reps: "8–10", repLow: 8, repHigh: 10, load: 115 },
+        { id: "cable_row", name: "Seated Cable Row", sets: 3, reps: "10–12", repLow: 10, repHigh: 12, load: 100 },
+        { id: "face_pull", name: "Face Pulls", sets: 3, reps: "15", repLow: 15, repHigh: 15, load: 30, superset: true },
+        { id: "db_curl", name: "DB Bicep Curl", sets: 3, reps: "12–15", repLow: 12, repHigh: 15, load: 30, note: "each", superset: true },
+        { id: "hammer", name: "Hammer Curls", sets: 2, reps: "12–15", repLow: 12, repHigh: 15, load: 25, note: "each" },
       ]
     },
     {
       id: "fri", label: "Friday", title: "Full Body Metabolic", circuit: true,
       circuits: [
         { name: "Circuit A", rounds: 4, exercises: [
-          { id: "goblet", name: "Goblet Squat", reps: "12", load: 50 },
-          { id: "db_push_press", name: "DB Push Press", reps: "10", load: 40, note: "each" },
-          { id: "db_row_fri", name: "DB Bent-Over Row", reps: "10 each", load: 40, note: "each" },
+          { id: "goblet", name: "Goblet Squat", reps: "12", repLow: 12, repHigh: 12, load: 50 },
+          { id: "db_push_press", name: "DB Push Press", reps: "10", repLow: 10, repHigh: 10, load: 40, note: "each" },
+          { id: "db_row_fri", name: "DB Bent-Over Row", reps: "10 each", repLow: 10, repHigh: 10, load: 40, note: "each" },
           { id: "mtn", name: "Mountain Climbers", reps: "20", load: 0, bw: true },
         ]},
         { name: "Circuit B", rounds: 3, exercises: [
-          { id: "rdl_fri", name: "Romanian Deadlift", reps: "12", load: 115 },
-          { id: "inc_fri", name: "DB Incline Press", reps: "10", load: 45, note: "each" },
-          { id: "lat_pull", name: "Lat Pulldown", reps: "12", load: 90 },
+          { id: "rdl_fri", name: "Romanian Deadlift", reps: "12", repLow: 12, repHigh: 12, load: 115 },
+          { id: "inc_fri", name: "DB Incline Press", reps: "10", repLow: 10, repHigh: 10, load: 45, note: "each" },
+          { id: "lat_pull", name: "Lat Pulldown", reps: "12", repLow: 12, repHigh: 12, load: 90 },
           { id: "plank_fri", name: "Plank Hold", reps: "30 sec", load: 0, bw: true },
         ]}
       ]
@@ -164,30 +194,71 @@ const PROGRAM = {
 };
 
 const DAYS = ["sun","mon","tue","wed","thu","fri","sat"];
-
 function getTodayId() { return DAYS[new Date().getDay()]; }
-function getSessionKey(dayId) { return new Date().toISOString().split("T")[0] + "_" + dayId; }
 function fmtDate(s) { return new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+function getSessionKey(dayId) { return new Date().toISOString().split("T")[0] + "_" + dayId; }
 
-let allLogs = JSON.parse(localStorage.getItem("riley_logs") || "{}");
-let overrides = JSON.parse(localStorage.getItem("riley_overrides") || "{}");
-let currentTab = "today";
+let allLogs = {};
+let overrides = {};
 let selectedDay = getTodayId();
+let dataLoaded = false;
 
-function saveLogs() { localStorage.setItem("riley_logs", JSON.stringify(allLogs)); }
-function saveOverrides() { localStorage.setItem("riley_overrides", JSON.stringify(overrides)); }
+function setSyncStatus(state) {
+  const el = document.getElementById("sync-status");
+  if (!el) return;
+  if (state === "saving") { el.textContent = "● Saving..."; el.className = "sync-status sync-saving"; }
+  else if (state === "ok") { el.textContent = "● Synced"; el.className = "sync-status sync-ok"; }
+  else if (state === "error") { el.textContent = "● Offline"; el.className = "sync-status sync-error"; }
+}
 
-function switchTab(t) {
-  currentTab = t;
-  document.querySelectorAll(".tab").forEach((el, i) => {
-    el.classList.toggle("active", ["today","history","prs"][i] === t);
-  });
-  ["today","history","prs"].forEach(id => {
-    document.getElementById("tab-" + id).style.display = id === t ? "block" : "none";
-  });
-  if (t === "today") renderToday();
-  if (t === "history") renderHistory();
-  if (t === "prs") renderPRs();
+// Load all data from Google Sheets on startup
+async function loadFromSheets() {
+  try {
+    const res = await fetch(SCRIPT_URL, { method: "GET" });
+    const data = await res.json();
+    if (data.status === "ok") {
+      allLogs = data.logs || {};
+      setSyncStatus("ok");
+    } else {
+      setSyncStatus("error");
+    }
+  } catch (err) {
+    setSyncStatus("error");
+    console.error("Load error:", err);
+  }
+  dataLoaded = true;
+  renderToday();
+}
+
+// Save a single set to Google Sheets
+async function saveSetToSheets(sessionKey, exerciseId, setIndex, weight, reps) {
+  setSyncStatus("saving");
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "logSet", sessionKey, exerciseId, setIndex, weight, reps })
+    });
+    const data = await res.json();
+    setSyncStatus(data.status === "ok" ? "ok" : "error");
+  } catch (err) {
+    setSyncStatus("error");
+    console.error("Save error:", err);
+  }
+}
+
+// Save load overrides to Google Sheets
+async function saveOverridesToSheets() {
+  setSyncStatus("saving");
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "saveOverrides", overrides })
+    });
+    const data = await res.json();
+    setSyncStatus(data.status === "ok" ? "ok" : "error");
+  } catch (err) {
+    setSyncStatus("error");
+  }
 }
 
 function allExercises() {
@@ -201,6 +272,44 @@ function getLoad(exId, defaultLoad) {
   return overrides[exId] !== undefined ? overrides[exId] : defaultLoad;
 }
 
+function getLastWeekSets(exId, dayId) {
+  for (let w = 1; w <= 4; w++) {
+    const d = new Date();
+    d.setDate(d.getDate() - w * 7);
+    const key = d.toISOString().split("T")[0] + "_" + dayId;
+    if (allLogs[key] && allLogs[key][exId] && allLogs[key][exId].some(Boolean)) {
+      return allLogs[key][exId].filter(Boolean);
+    }
+  }
+  return null;
+}
+
+function getProgression(lastSets, repLow, repHigh) {
+  if (!lastSets || !lastSets.length || !repLow) return null;
+  const valid = lastSets.filter(s => s && s.reps);
+  if (!valid.length) return null;
+  const majority = Math.ceil(valid.length / 2);
+  const atTop = valid.filter(s => s.reps >= repHigh).length;
+  const belowLow = valid.filter(s => s.reps < repLow).length;
+  if (atTop >= majority) return "up";
+  if (belowLow >= majority) return "down";
+  return "stay";
+}
+
+function progHTML(prog) {
+  if (!prog) return "";
+  if (prog === "up") return '<span title="Hit top of range last week — increase weight" style="font-size:15px">🟢</span>';
+  if (prog === "down") return '<span title="Missed rep targets last week — consider dropping weight" style="font-size:15px">🔴</span>';
+  return '<span title="On track — maintain current weight" style="font-size:15px;color:#888">→</span>';
+}
+
+function lastWeekHTML(lastSets, bw) {
+  let inner = !lastSets
+    ? '<span class="last-week-none">No data yet — first week!</span>'
+    : lastSets.map(s => `<span class="last-week-set">${bw ? 'BW' : s.weight + ' lbs'} × ${s.reps}</span>`).join("");
+  return `<div class="last-week-row"><div class="last-week-label">Last week</div><div class="last-week-sets">${inner}</div></div>`;
+}
+
 function renderSetRow(exId, setIdx, sessionKey, targetLoad, bw) {
   const logged = (allLogs[sessionKey] || {})[exId]?.[setIdx];
   const id = `set_${exId}_${setIdx}`;
@@ -210,55 +319,56 @@ function renderSetRow(exId, setIdx, sessionKey, targetLoad, bw) {
   return `
     <div class="set-row" id="${id}">
       <div class="set-num ${saved ? 'done' : ''}">${setIdx + 1}</div>
-      ${bw
-        ? `<div class="bw-box">BW</div>`
-        : `<input class="set-input" type="number" id="${id}_w" value="${wVal}" placeholder="lbs" />`
-      }
-      <input class="set-input" type="number" id="${id}_r" value="${rVal}" placeholder="reps" />
-      <button class="log-btn ${saved ? 'saved' : ''}" onclick="logSet('${exId}', ${setIdx}, '${sessionKey}', ${bw})">${saved ? '✓ Saved' : 'Log'}</button>
-    </div>
-  `;
+      ${bw ? `<div class="bw-box">BW</div>` : `<input class="set-input" type="number" id="${id}_w" value="${wVal}" placeholder="lbs">`}
+      <input class="set-input" type="number" id="${id}_r" value="${rVal}" placeholder="reps">
+      <button class="log-btn ${saved ? 'saved' : ''}" id="${id}_btn" onclick="logSet('${exId}',${setIdx},'${sessionKey}',${!!bw})">${saved ? '✓ Saved' : 'Log'}</button>
+    </div>`;
 }
 
-function logSet(exId, setIdx, sessionKey, bw) {
+async function logSet(exId, setIdx, sessionKey, bw) {
   const id = `set_${exId}_${setIdx}`;
-  const rEl = document.getElementById(id + "_r");
-  const wEl = document.getElementById(id + "_w");
-  const r = parseInt(rEl?.value);
+  const r = parseInt(document.getElementById(id + "_r")?.value);
   if (!r) return;
-  const w = bw ? 0 : (parseFloat(wEl?.value) || 0);
+  const w = bw ? 0 : (parseFloat(document.getElementById(id + "_w")?.value) || 0);
+
+  // Update local state immediately
   if (!allLogs[sessionKey]) allLogs[sessionKey] = {};
   if (!allLogs[sessionKey][exId]) allLogs[sessionKey][exId] = [];
   allLogs[sessionKey][exId][setIdx] = { weight: w, reps: r };
-  saveLogs();
+
+  // Update UI immediately
   const row = document.getElementById(id);
   row.querySelector(".set-num").className = "set-num done";
-  const btn = row.querySelector(".log-btn");
+  const btn = document.getElementById(id + "_btn");
+  btn.textContent = "Saving...";
+  btn.className = "log-btn saving";
+
+  // Sync to Google Sheets
+  await saveSetToSheets(sessionKey, exId, setIdx, w, r);
   btn.textContent = "✓ Saved";
-  btn.classList.add("saved");
+  btn.className = "log-btn saved";
 }
 
-function toggleCard(cardId) {
-  const body = document.getElementById("body_" + cardId);
-  const chev = document.getElementById("chev_" + cardId);
+function toggleCard(id) {
+  const body = document.getElementById("body_" + id);
+  const chev = document.getElementById("chev_" + id);
   const open = body.style.display !== "none";
   body.style.display = open ? "none" : "block";
   chev.textContent = open ? "▼" : "▲";
 }
 
-function setOverride(exId, defaultLoad) {
-  const input = document.getElementById("ovr_input_" + exId);
-  const val = parseFloat(input.value);
-  if (!isNaN(val)) {
-    overrides[exId] = val;
-    saveOverrides();
-    document.getElementById("ovr_display_" + exId).textContent = val + " lbs";
-    document.getElementById("ovr_edit_" + exId).style.display = "none";
-    document.getElementById("ovr_show_" + exId).style.display = "flex";
-  }
+function setOverride(exId) {
+  const val = parseFloat(document.getElementById("ovr_input_" + exId).value);
+  if (isNaN(val)) return;
+  overrides[exId] = val;
+  saveOverridesToSheets();
+  document.getElementById("ovr_display_" + exId).textContent = val + " lbs";
+  document.getElementById("ovr_edit_" + exId).style.display = "none";
+  document.getElementById("ovr_show_" + exId).style.display = "flex";
 }
 
-function showEditLoad(exId) {
+function showEditLoad(exId, load) {
+  document.getElementById("ovr_input_" + exId).value = load;
   document.getElementById("ovr_edit_" + exId).style.display = "flex";
   document.getElementById("ovr_show_" + exId).style.display = "none";
 }
@@ -268,17 +378,21 @@ function cancelEditLoad(exId) {
   document.getElementById("ovr_show_" + exId).style.display = "flex";
 }
 
-function renderExCard(ex, sessionKey) {
+function renderExCard(ex, sessionKey, dayId) {
   const load = getLoad(ex.id, ex.load);
   const exLogs = (allLogs[sessionKey] || {})[ex.id] || [];
   const loggedCount = exLogs.filter(Boolean).length;
+  const lastSets = getLastWeekSets(ex.id, dayId);
+  const prog = ex.bw ? null : getProgression(lastSets, ex.repLow, ex.repHigh);
   const sets = Array.from({ length: ex.sets }, (_, i) => renderSetRow(ex.id, i, sessionKey, load, ex.bw)).join("");
+
   return `
     <div class="card">
       <div class="card-header" onclick="toggleCard('${ex.id}')">
         <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;flex-wrap:wrap">
+          <div class="card-name-row">
             <span class="card-name">${ex.name}</span>
+            ${progHTML(prog)}
             ${ex.superset ? '<span class="pill pill-ss">superset</span>' : ''}
             ${ex.bw ? '<span class="pill pill-bw">bodyweight</span>' : ''}
           </div>
@@ -291,50 +405,53 @@ function renderExCard(ex, sessionKey) {
         <span class="chevron" id="chev_${ex.id}">▼</span>
       </div>
       <div class="card-body" id="body_${ex.id}" style="display:none">
+        ${lastWeekHTML(lastSets, ex.bw)}
         ${ex.note && ex.bw ? `<div class="note-box">${ex.note}</div>` : ''}
         ${!ex.bw ? `
           <div class="load-row">
-            <span>Target:</span>
+            <span>Target load:</span>
             <div id="ovr_show_${ex.id}" style="display:flex;align-items:center;gap:8px">
               <b id="ovr_display_${ex.id}">${load} lbs</b>
-              <button class="edit-btn" onclick="showEditLoad('${ex.id}')">Edit</button>
+              <button class="edit-btn" onclick="event.stopPropagation();showEditLoad('${ex.id}',${load})">Edit</button>
             </div>
             <div id="ovr_edit_${ex.id}" style="display:none;align-items:center;gap:8px">
-              <input class="set-load-input" type="number" id="ovr_input_${ex.id}" value="${load}" />
-              <button class="set-btn" onclick="setOverride('${ex.id}', ${ex.load})">Set</button>
+              <input class="set-load-input" type="number" id="ovr_input_${ex.id}" value="${load}">
+              <button class="set-btn" onclick="setOverride('${ex.id}')">Set</button>
               <button class="cancel-btn" onclick="cancelEditLoad('${ex.id}')">Cancel</button>
             </div>
-          </div>
-        ` : ''}
+          </div>` : ''}
         ${sets}
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
-function renderCircuitCard(circuit, sessionKey) {
+function renderCircuitCard(circuit, sessionKey, dayId) {
   const cid = circuit.name.replace(" ", "_");
   const inner = circuit.exercises.map(ex => {
     const load = getLoad(ex.id, ex.load);
+    const lastSets = getLastWeekSets(ex.id, dayId);
+    const prog = ex.bw ? null : getProgression(lastSets, ex.repLow, ex.repHigh);
     const sets = Array.from({ length: circuit.rounds }, (_, i) => renderSetRow(ex.id, i, sessionKey, load, ex.bw)).join("");
     return `
-      <div style="margin-bottom:16px">
-        <div style="display:flex;align-items:center;margin-bottom:4px">
+      <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #f0f0ee">
+        <div style="display:flex;align-items:center;gap:4px;margin-bottom:4px;flex-wrap:wrap">
           <span style="font-weight:600;font-size:14px">${ex.name}</span>
+          ${progHTML(prog)}
           ${ex.bw ? '<span class="pill pill-bw">bodyweight</span>' : ''}
         </div>
-        <div style="font-size:13px;color:#888;margin-bottom:6px">
+        <div style="font-size:13px;color:#888;margin-bottom:8px">
           ${ex.reps} reps${!ex.bw ? ` · <b style="color:#1a1a1a">${load} lbs${ex.note ? ' ' + ex.note : ''}</b>` : ''}
         </div>
+        ${lastWeekHTML(lastSets, ex.bw)}
         ${sets}
-      </div>
-    `;
+      </div>`;
   }).join("");
+
   return `
     <div class="card">
       <div class="card-header" onclick="toggleCard('${cid}')">
         <div>
-          <div style="display:flex;align-items:center">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px">
             <span class="card-name">${circuit.name}</span>
             <span class="pill pill-circuit">${circuit.rounds} rounds · 60s rest</span>
           </div>
@@ -343,8 +460,7 @@ function renderCircuitCard(circuit, sessionKey) {
         <span class="chevron" id="chev_${cid}">▼</span>
       </div>
       <div class="card-body" id="body_${cid}" style="display:none">${inner}</div>
-    </div>
-  `;
+    </div>`;
 }
 
 function renderToday() {
@@ -355,12 +471,7 @@ function renderToday() {
   const dayBtns = PROGRAM.days.map(d => {
     const isToday = d.id === todayId;
     const isSel = d.id === selectedDay;
-    return `
-      <button class="day-btn ${isSel ? 'selected' : ''}" onclick="selectDay('${d.id}')">
-        ${d.label.slice(0,3)}
-        ${isToday && !isSel ? '<span class="today-dot"></span>' : ''}
-      </button>
-    `;
+    return `<button class="day-btn ${isSel ? 'selected' : ''}" onclick="selectDay('${d.id}')">${d.label.slice(0,3)}${isToday && !isSel ? '<span class="today-dot"></span>' : ''}</button>`;
   }).join("");
 
   let content = "";
@@ -369,10 +480,12 @@ function renderToday() {
   } else if (day.run) {
     content = `<div class="info-box"><div class="info-title">🏃 ${day.title}</div><div class="info-text">${day.runNote}</div></div>`;
   } else if (day.circuit) {
-    content = day.circuits.map(c => renderCircuitCard(c, sessionKey)).join("");
+    content = day.circuits.map(c => renderCircuitCard(c, sessionKey, selectedDay)).join("");
   } else {
-    content = day.exercises.map(ex => renderExCard(ex, sessionKey)).join("");
+    content = day.exercises.map(ex => renderExCard(ex, sessionKey, selectedDay)).join("");
   }
+
+  const showLegend = !day.rest && !day.run;
 
   document.getElementById("tab-today").innerHTML = `
     <div class="day-scroll">${dayBtns}</div>
@@ -380,13 +493,21 @@ function renderToday() {
       <span class="session-title">${day.title}</span>
       ${selectedDay === todayId ? '<span class="today-badge">Today</span>' : ''}
     </div>
-    <div class="content">${content}</div>
-  `;
+    ${showLegend ? `<div class="legend"><div class="legend-item">🟢 Increase weight</div><div class="legend-item">→ Stay the same</div><div class="legend-item">🔴 Drop weight</div></div>` : ''}
+    <div class="content">${content}</div>`;
 }
 
 function selectDay(dayId) {
   selectedDay = dayId;
   renderToday();
+}
+
+function switchTab(t) {
+  document.querySelectorAll(".tab").forEach((el, i) => el.classList.toggle("active", ["today","history","prs"][i] === t));
+  ["today","history","prs"].forEach(id => { document.getElementById("tab-" + id).style.display = id === t ? "block" : "none"; });
+  if (t === "today") renderToday();
+  if (t === "history") renderHistory();
+  if (t === "prs") renderPRs();
 }
 
 function renderHistory() {
@@ -409,23 +530,13 @@ function renderHistory() {
       const ex = exMap[exId];
       return `<div class="history-set"><b>${ex?.name || exId}:</b> ${logged.map(s => s.weight > 0 ? `${s.weight}×${s.reps}` : `BW×${s.reps}`).join(", ")}</div>`;
     }).join("");
-    return `
-      <div class="history-card">
-        <div class="history-head">
-          <span class="history-name">${day?.title || dayId}</span>
-          <span class="history-date">${fmtDate(date)}</span>
-        </div>
-        ${sets}
-      </div>
-    `;
+    return `<div class="history-card"><div class="history-head"><span class="history-name">${day?.title || dayId}</span><span class="history-date">${fmtDate(date)}</span></div>${sets}</div>`;
   }).join("");
 
-  document.getElementById("tab-history").innerHTML = '<div class="content">' + (html || '<div class="empty">No sessions logged yet.</div>') + '</div>';
+  document.getElementById("tab-history").innerHTML = '<div class="content">' + (html || '<div class="empty">No data yet.</div>') + '</div>';
 }
 
 function renderPRs() {
-  const exMap = {};
-  allExercises().forEach(e => { exMap[e.id] = e; });
   const prs = [];
   allExercises().filter(e => !e.bw).forEach(ex => {
     let best = null;
@@ -443,16 +554,13 @@ function renderPRs() {
   }
 
   const html = prs.map(({ ex, best }) => `
-    <div class="pr-card">
-      <span class="pr-name">${ex.name}</span>
-      <span class="pr-val">${best.weight} lbs × ${best.reps}</span>
-    </div>
-  `).join("");
+    <div class="pr-card"><span class="pr-name">${ex.name}</span><span class="pr-val">${best.weight} lbs × ${best.reps}</span></div>`).join("");
 
   document.getElementById("tab-prs").innerHTML = '<div class="content">' + html + '</div>';
 }
 
-renderToday();
+// Start by loading data from Google Sheets
+loadFromSheets();
 </script>
 </body>
 </html>
