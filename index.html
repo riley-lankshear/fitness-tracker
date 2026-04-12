@@ -76,19 +76,17 @@ input { font-family: inherit; }
 .set-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid #ccc; background: #fff; font-size: 13px; }
 .cancel-btn { padding: 4px 10px; border-radius: 6px; border: none; background: transparent; color: #888; font-size: 13px; }
 
-/* Set rows */
 .set-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #f0f0ee; }
 .set-num { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; background: #f0f0ee; color: #888; border: 1px solid #ddd; }
 .set-num.done { background: #1D9E75; color: #fff; border-color: #1D9E75; }
 .set-input { width: 68px; padding: 5px 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; text-align: center; background: #fff; }
-.set-input:disabled { background: #f5f5f3; color: #888; border-color: #e5e5e3; }
+.set-input:disabled { background: #f5f5f3; color: #555; border-color: #e5e5e3; }
 .bw-box { width: 68px; text-align: center; font-size: 13px; color: #888; padding: 5px 0; background: #f5f5f3; border-radius: 6px; }
 .log-btn { flex: 1; padding: 7px 0; border-radius: 6px; border: none; background: #1D9E75; color: #fff; font-size: 13px; font-weight: 600; }
 .log-btn.saved { background: #0F6E56; }
 .log-btn.saving { background: #BA7517; }
 .unlock-btn { padding: 7px 12px; border-radius: 6px; border: 1px solid #ddd; background: #f5f5f3; color: #888; font-size: 12px; font-weight: 500; flex-shrink: 0; }
 
-/* Read-only set display (last week view) */
 .set-row-readonly { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #f0f0ee; }
 .set-val { width: 68px; padding: 5px 8px; border-radius: 6px; border: 1px solid #e5e5e3; font-size: 14px; text-align: center; background: #f8f8f6; color: #555; }
 
@@ -136,11 +134,7 @@ input { font-family: inherit; }
 <div id="tab-prs" style="display:none"></div>
 
 <script>
-// ============================================================
-// PASTE YOUR APPS SCRIPT URL HERE
-// ============================================================
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxRetbDG2SitcNCsE3Jle9QVkrde503TU87GOVozzWhsv3wj5rSSvAKanxfSml50GZs/exec";
-// ============================================================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yJx4keBrAAkN3BpQbByEE22XkgTtqbMyRNrTLuyGZheG4IOD3J80WLsTb8NvSmx6/exec";
 
 const PROGRAM = {
   days: [
@@ -210,18 +204,18 @@ const DAYS = ["sun","mon","tue","wed","thu","fri","sat"];
 function getTodayId() { return DAYS[new Date().getDay()]; }
 function fmtDate(s) { return new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
 
-// ── FIX: Calculate the correct date for a given dayId within the current week ──
-function getDateForDayThisWeek(dayId, offsetWeeks) {
-  const todayIdx = new Date().getDay(); // 0=Sun
+function getDateForDay(dayId, weekOffset) {
+  const todayIdx = new Date().getDay();
   const targetIdx = DAYS.indexOf(dayId);
-  const diff = targetIdx - todayIdx;
+  let daysAgo = todayIdx - targetIdx;
+  if (daysAgo < 0) daysAgo += 7;
   const d = new Date();
-  d.setDate(d.getDate() + diff - (offsetWeeks || 0) * 7);
+  d.setDate(d.getDate() - daysAgo - (weekOffset || 0) * 7);
   return d.toISOString().split("T")[0];
 }
 
-function getSessionKey(dayId, offsetWeeks) {
-  return getDateForDayThisWeek(dayId, offsetWeeks || 0) + "_" + dayId;
+function getSessionKey(dayId, weekOffset) {
+  return getDateForDay(dayId, weekOffset || 0) + "_" + dayId;
 }
 
 let allLogs = {};
@@ -245,9 +239,7 @@ async function loadFromSheets() {
       allLogs = data.logs || {};
       overrides = data.overrides || {};
       setSyncStatus("ok");
-    } else {
-      setSyncStatus("error");
-    }
+    } else { setSyncStatus("error"); }
   } catch (err) {
     setSyncStatus("error");
     console.error("Load error:", err);
@@ -263,17 +255,9 @@ async function saveSetToSheets(sessionKey, exerciseId, setIndex, weight, reps) {
       body: JSON.stringify({ action: "logSet", sessionKey, exerciseId, setIndex, weight, reps })
     });
     const data = await res.json();
-    if (data.status === "ok") {
-      setSyncStatus("ok");
-      return data.editVersion;
-    } else {
-      setSyncStatus("error");
-      return null;
-    }
-  } catch (err) {
-    setSyncStatus("error");
-    return null;
-  }
+    if (data.status === "ok") { setSyncStatus("ok"); return data.editVersion; }
+    setSyncStatus("error"); return null;
+  } catch { setSyncStatus("error"); return null; }
 }
 
 async function saveOverridesToSheets() {
@@ -324,7 +308,7 @@ function getProgression(lastSets, repLow, repHigh) {
 function progHTML(prog) {
   if (!prog) return "";
   if (prog === "up") return '<span title="Hit top of range last week — increase weight" style="font-size:15px">🟢</span>';
-  if (prog === "down") return '<span title="Missed rep targets last week — consider dropping weight" style="font-size:15px">🔴</span>';
+  if (prog === "down") return '<span title="Missed rep targets — consider dropping weight" style="font-size:15px">🔴</span>';
   return '<span title="On track — maintain current weight" style="font-size:15px;color:#888">→</span>';
 }
 
@@ -335,7 +319,6 @@ function lastWeekHTML(lastSets, bw) {
   return `<div class="last-week-row"><div class="last-week-label">Previous week</div><div class="last-week-sets">${inner}</div></div>`;
 }
 
-// ── Read-only set row (last week view) ──
 function renderReadonlySetRow(setIdx, loggedSet, bw) {
   const w = loggedSet ? (bw ? "BW" : loggedSet.weight) : "—";
   const r = loggedSet ? loggedSet.reps : "—";
@@ -348,7 +331,6 @@ function renderReadonlySetRow(setIdx, loggedSet, bw) {
     </div>`;
 }
 
-// ── Active set row with locking ──
 function renderSetRow(exId, setIdx, sessionKey, targetLoad, bw) {
   const logged = (allLogs[sessionKey] || {})[exId]?.[setIdx];
   const id = `set_${exId}_${setIdx}`;
@@ -356,14 +338,10 @@ function renderSetRow(exId, setIdx, sessionKey, targetLoad, bw) {
   const wVal = logged ? (bw ? "" : logged.weight) : (bw ? "" : targetLoad);
   const rVal = logged ? logged.reps : "";
   const disabled = saved ? "disabled" : "";
-
   return `
     <div class="set-row" id="${id}">
       <div class="set-num ${saved ? 'done' : ''}">${setIdx + 1}</div>
-      ${bw
-        ? `<div class="bw-box">BW</div>`
-        : `<input class="set-input" type="number" id="${id}_w" value="${wVal}" placeholder="lbs" ${disabled}>`
-      }
+      ${bw ? `<div class="bw-box">BW</div>` : `<input class="set-input" type="number" id="${id}_w" value="${wVal}" placeholder="lbs" ${disabled}>`}
       <input class="set-input" type="number" id="${id}_r" value="${rVal}" placeholder="reps" ${disabled}>
       ${saved
         ? `<button class="unlock-btn" onclick="unlockSet('${exId}',${setIdx},'${sessionKey}',${!!bw})">Unlock</button>`
@@ -377,45 +355,25 @@ async function logSet(exId, setIdx, sessionKey, bw) {
   const r = parseInt(document.getElementById(id + "_r")?.value);
   if (!r) return;
   const w = bw ? 0 : (parseFloat(document.getElementById(id + "_w")?.value) || 0);
-
-  // Update local state
   if (!allLogs[sessionKey]) allLogs[sessionKey] = {};
   if (!allLogs[sessionKey][exId]) allLogs[sessionKey][exId] = [];
   allLogs[sessionKey][exId][setIdx] = { weight: w, reps: r, editVersion: 1 };
-
-  // Update UI — lock the row
   const btn = document.getElementById(id + "_btn");
   if (btn) { btn.textContent = "Saving..."; btn.className = "log-btn saving"; }
-
   const newVersion = await saveSetToSheets(sessionKey, exId, setIdx, w, r);
   if (newVersion) allLogs[sessionKey][exId][setIdx].editVersion = newVersion;
-
-  // Re-render the row in locked state
   const row = document.getElementById(id);
-  if (row) {
-    row.outerHTML = renderSetRow(exId, setIdx, sessionKey, w, bw);
-  }
+  if (row) row.outerHTML = renderSetRow(exId, setIdx, sessionKey, w, bw);
 }
 
 function unlockSet(exId, setIdx, sessionKey, bw) {
   const id = `set_${exId}_${setIdx}`;
   const logged = (allLogs[sessionKey] || {})[exId]?.[setIdx];
-  const load = logged ? (bw ? 0 : logged.weight) : 0;
-
-  // Remove from local state so it renders as unlocked
-  if (allLogs[sessionKey]?.[exId]) {
-    allLogs[sessionKey][exId][setIdx] = null;
-  }
-
-  // Re-render the row in unlocked state, pre-filled with previous values
+  if (allLogs[sessionKey]?.[exId]) allLogs[sessionKey][exId][setIdx] = null;
   const row = document.getElementById(id);
   if (row) {
-    row.outerHTML = renderSetRow(exId, setIdx, sessionKey, logged?.weight || load, bw);
-    // Restore values
-    if (!bw) {
-      const wEl = document.getElementById(id + "_w");
-      if (wEl && logged?.weight) wEl.value = logged.weight;
-    }
+    row.outerHTML = renderSetRow(exId, setIdx, sessionKey, logged?.weight || 0, bw);
+    if (!bw) { const wEl = document.getElementById(id + "_w"); if (wEl && logged?.weight) wEl.value = logged.weight; }
     const rEl = document.getElementById(id + "_r");
     if (rEl && logged?.reps) rEl.value = logged.reps;
   }
@@ -456,17 +414,9 @@ function renderExCard(ex, sessionKey, dayId, readonly) {
   const loggedCount = exLogs.filter(Boolean).length;
   const lastSets = readonly ? null : getLastWeekSets(ex.id, dayId);
   const prog = (ex.bw || readonly) ? null : getProgression(lastSets, ex.repLow, ex.repHigh);
-
-  let sets = "";
-  if (readonly) {
-    sets = Array.from({ length: ex.sets }, (_, i) =>
-      renderReadonlySetRow(i, exLogs[i] || null, ex.bw)
-    ).join("");
-  } else {
-    sets = Array.from({ length: ex.sets }, (_, i) =>
-      renderSetRow(ex.id, i, sessionKey, load, ex.bw)
-    ).join("");
-  }
+  let sets = readonly
+    ? Array.from({ length: ex.sets }, (_, i) => renderReadonlySetRow(i, exLogs[i] || null, ex.bw)).join("")
+    : Array.from({ length: ex.sets }, (_, i) => renderSetRow(ex.id, i, sessionKey, load, ex.bw)).join("");
 
   return `
     <div class="card">
@@ -514,18 +464,9 @@ function renderCircuitCard(circuit, sessionKey, dayId, readonly) {
     const exLogs = (allLogs[sessionKey] || {})[ex.id] || [];
     const lastSets = readonly ? null : getLastWeekSets(ex.id, dayId);
     const prog = (ex.bw || readonly) ? null : getProgression(lastSets, ex.repLow, ex.repHigh);
-
-    let sets = "";
-    if (readonly) {
-      sets = Array.from({ length: circuit.rounds }, (_, i) =>
-        renderReadonlySetRow(i, exLogs[i] || null, ex.bw)
-      ).join("");
-    } else {
-      sets = Array.from({ length: circuit.rounds }, (_, i) =>
-        renderSetRow(ex.id, i, sessionKey, load, ex.bw)
-      ).join("");
-    }
-
+    let sets = readonly
+      ? Array.from({ length: circuit.rounds }, (_, i) => renderReadonlySetRow(i, exLogs[i] || null, ex.bw)).join("")
+      : Array.from({ length: circuit.rounds }, (_, i) => renderSetRow(ex.id, i, sessionKey, load, ex.bw)).join("");
     return `
       <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #f0f0ee">
         <div style="display:flex;align-items:center;gap:4px;margin-bottom:4px;flex-wrap:wrap">
@@ -595,19 +536,12 @@ function renderToday() {
       ${viewingLastWeek ? '<span class="lastweek-badge">Last week</span>' : ''}
     </div>
     ${readonly ? '<div class="readonly-banner">Viewing last week — read only</div>' : ''}
-    ${showLegend ? `<div class="legend"><span class="legend-item">🟢 Increase weight &nbsp; → Stay the same &nbsp; 🔴 Drop weight</span></div>` : ''}
+    ${showLegend ? `<div class="legend"><span class="legend-item">🟢 Increase weight &nbsp;·&nbsp; → Stay the same &nbsp;·&nbsp; 🔴 Drop weight</span></div>` : ''}
     <div class="content">${content}</div>`;
 }
 
-function selectDay(dayId) {
-  selectedDay = dayId;
-  renderToday();
-}
-
-function setWeekView(lastWeek) {
-  viewingLastWeek = lastWeek;
-  renderToday();
-}
+function selectDay(dayId) { selectedDay = dayId; renderToday(); }
+function setWeekView(lastWeek) { viewingLastWeek = lastWeek; renderToday(); }
 
 function switchTab(t) {
   document.querySelectorAll(".tab").forEach((el, i) => el.classList.toggle("active", ["today","history","prs"][i] === t));
@@ -621,12 +555,7 @@ function renderHistory() {
   const sessions = Object.entries(allLogs).sort((a,b) => b[0].localeCompare(a[0]));
   const exMap = {};
   allExercises().forEach(e => { exMap[e.id] = e; });
-
-  if (!sessions.length) {
-    document.getElementById("tab-history").innerHTML = '<div class="empty">No sessions logged yet.</div>';
-    return;
-  }
-
+  if (!sessions.length) { document.getElementById("tab-history").innerHTML = '<div class="empty">No sessions logged yet.</div>'; return; }
   const html = sessions.map(([key, session]) => {
     const [date, dayId] = key.split("_");
     const day = PROGRAM.days.find(d => d.id === dayId);
@@ -639,7 +568,6 @@ function renderHistory() {
     }).join("");
     return `<div class="history-card"><div class="history-head"><span class="history-name">${day?.title || dayId}</span><span class="history-date">${fmtDate(date)}</span></div>${sets}</div>`;
   }).join("");
-
   document.getElementById("tab-history").innerHTML = '<div class="content">' + (html || '<div class="empty">No data yet.</div>') + '</div>';
 }
 
@@ -654,15 +582,8 @@ function renderPRs() {
     });
     if (best) prs.push({ ex, best });
   });
-
-  if (!prs.length) {
-    document.getElementById("tab-prs").innerHTML = '<div class="empty">Log sessions to see your PRs here.</div>';
-    return;
-  }
-
-  const html = prs.map(({ ex, best }) => `
-    <div class="pr-card"><span class="pr-name">${ex.name}</span><span class="pr-val">${best.weight} lbs × ${best.reps}</span></div>`).join("");
-
+  if (!prs.length) { document.getElementById("tab-prs").innerHTML = '<div class="empty">Log sessions to see your PRs here.</div>'; return; }
+  const html = prs.map(({ ex, best }) => `<div class="pr-card"><span class="pr-name">${ex.name}</span><span class="pr-val">${best.weight} lbs × ${best.reps}</span></div>`).join("");
   document.getElementById("tab-prs").innerHTML = '<div class="content">' + html + '</div>';
 }
 
