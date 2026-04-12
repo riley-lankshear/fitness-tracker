@@ -28,20 +28,26 @@ input { font-family: inherit; }
 .day-btn.selected { background: #1a1a1a; color: #fff; border-color: #1a1a1a; font-weight: 600; }
 .today-dot { position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: #1D9E75; }
 
+.week-toggle { display: flex; align-items: center; gap: 0; padding: 8px 16px; background: #fff; border-bottom: 1px solid #e5e5e3; }
+.week-toggle-btn { flex: 1; padding: 7px 0; font-size: 13px; border: 1px solid #d0d0ce; background: transparent; color: #888; }
+.week-toggle-btn:first-child { border-radius: 8px 0 0 8px; border-right: none; }
+.week-toggle-btn:last-child { border-radius: 0 8px 8px 0; }
+.week-toggle-btn.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; font-weight: 600; }
+
 .session-header { padding: 10px 16px 8px; background: #f0f0ee; border-bottom: 1px solid #e5e5e3; display: flex; align-items: center; gap: 10px; }
 .session-title { font-size: 16px; font-weight: 600; }
 .today-badge { font-size: 12px; color: #1D9E75; font-weight: 600; }
+.lastweek-badge { font-size: 12px; color: #BA7517; font-weight: 600; }
+.readonly-banner { background: #FAEEDA; border-bottom: 1px solid #FAC775; padding: 7px 16px; font-size: 13px; color: #633806; }
 
 .legend { display: flex; gap: 14px; padding: 8px 16px; background: #fff; border-bottom: 1px solid #e5e5e3; flex-wrap: wrap; }
-.legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #888; }
+.legend-item { font-size: 12px; color: #888; }
 
 .content { padding: 16px; }
 
 .loading-screen { text-align: center; padding: 80px 20px; color: #888; }
 .loading-spinner { width: 32px; height: 32px; border: 3px solid #e5e5e3; border-top-color: #1D9E75; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
 @keyframes spin { to { transform: rotate(360deg); } }
-
-.error-banner { background: #FCEBEB; border: 1px solid #F7C1C1; border-radius: 10px; padding: 12px 14px; margin: 16px; font-size: 13px; color: #A32D2D; }
 
 .card { background: #fff; border-radius: 12px; border: 1px solid #e5e5e3; margin-bottom: 10px; overflow: hidden; }
 .card-header { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
@@ -59,7 +65,7 @@ input { font-family: inherit; }
 
 .last-week-row { background: #f8f8f6; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; border-left: 3px solid #e0e0de; }
 .last-week-label { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; font-weight: 600; }
-.last-week-sets { font-size: 13px; color: #555; display: flex; flex-wrap: wrap; gap: 6px; }
+.last-week-sets { display: flex; flex-wrap: wrap; gap: 6px; }
 .last-week-set { background: #ededeb; border-radius: 5px; padding: 2px 7px; font-size: 12px; color: #444; }
 .last-week-none { font-size: 13px; color: #bbb; font-style: italic; }
 
@@ -70,14 +76,21 @@ input { font-family: inherit; }
 .set-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid #ccc; background: #fff; font-size: 13px; }
 .cancel-btn { padding: 4px 10px; border-radius: 6px; border: none; background: transparent; color: #888; font-size: 13px; }
 
+/* Set rows */
 .set-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #f0f0ee; }
 .set-num { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; background: #f0f0ee; color: #888; border: 1px solid #ddd; }
 .set-num.done { background: #1D9E75; color: #fff; border-color: #1D9E75; }
-.set-input { width: 68px; padding: 5px 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; text-align: center; }
+.set-input { width: 68px; padding: 5px 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; text-align: center; background: #fff; }
+.set-input:disabled { background: #f5f5f3; color: #888; border-color: #e5e5e3; }
 .bw-box { width: 68px; text-align: center; font-size: 13px; color: #888; padding: 5px 0; background: #f5f5f3; border-radius: 6px; }
 .log-btn { flex: 1; padding: 7px 0; border-radius: 6px; border: none; background: #1D9E75; color: #fff; font-size: 13px; font-weight: 600; }
 .log-btn.saved { background: #0F6E56; }
 .log-btn.saving { background: #BA7517; }
+.unlock-btn { padding: 7px 12px; border-radius: 6px; border: 1px solid #ddd; background: #f5f5f3; color: #888; font-size: 12px; font-weight: 500; flex-shrink: 0; }
+
+/* Read-only set display (last week view) */
+.set-row-readonly { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #f0f0ee; }
+.set-val { width: 68px; padding: 5px 8px; border-radius: 6px; border: 1px solid #e5e5e3; font-size: 14px; text-align: center; background: #f8f8f6; color: #555; }
 
 .note-box { font-size: 12px; color: #888; background: #f5f5f3; border-radius: 6px; padding: 6px 10px; margin-bottom: 10px; }
 .info-box { background: #fff; border-radius: 12px; border: 1px solid #e5e5e3; padding: 16px; }
@@ -124,9 +137,9 @@ input { font-family: inherit; }
 
 <script>
 // ============================================================
-// PASTE YOUR APPS SCRIPT URL HERE after deploying
+// PASTE YOUR APPS SCRIPT URL HERE
 // ============================================================
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5mGdn_Aryo2Xbg62R8EsX4-GTnxc3nbyJlWwjfV_hjN7-XEHLxWRC4FrcPe2358qy/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxRetbDG2SitcNCsE3Jle9QVkrde503TU87GOVozzWhsv3wj5rSSvAKanxfSml50GZs/exec";
 // ============================================================
 
 const PROGRAM = {
@@ -196,28 +209,41 @@ const PROGRAM = {
 const DAYS = ["sun","mon","tue","wed","thu","fri","sat"];
 function getTodayId() { return DAYS[new Date().getDay()]; }
 function fmtDate(s) { return new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
-function getSessionKey(dayId) { return new Date().toISOString().split("T")[0] + "_" + dayId; }
+
+// ── FIX: Calculate the correct date for a given dayId within the current week ──
+function getDateForDayThisWeek(dayId, offsetWeeks) {
+  const todayIdx = new Date().getDay(); // 0=Sun
+  const targetIdx = DAYS.indexOf(dayId);
+  const diff = targetIdx - todayIdx;
+  const d = new Date();
+  d.setDate(d.getDate() + diff - (offsetWeeks || 0) * 7);
+  return d.toISOString().split("T")[0];
+}
+
+function getSessionKey(dayId, offsetWeeks) {
+  return getDateForDayThisWeek(dayId, offsetWeeks || 0) + "_" + dayId;
+}
 
 let allLogs = {};
 let overrides = {};
 let selectedDay = getTodayId();
-let dataLoaded = false;
+let viewingLastWeek = false;
 
 function setSyncStatus(state) {
   const el = document.getElementById("sync-status");
   if (!el) return;
   if (state === "saving") { el.textContent = "● Saving..."; el.className = "sync-status sync-saving"; }
   else if (state === "ok") { el.textContent = "● Synced"; el.className = "sync-status sync-ok"; }
-  else if (state === "error") { el.textContent = "● Offline"; el.className = "sync-status sync-error"; }
+  else { el.textContent = "● Offline"; el.className = "sync-status sync-error"; }
 }
 
-// Load all data from Google Sheets on startup
 async function loadFromSheets() {
   try {
     const res = await fetch(SCRIPT_URL, { method: "GET" });
     const data = await res.json();
     if (data.status === "ok") {
       allLogs = data.logs || {};
+      overrides = data.overrides || {};
       setSyncStatus("ok");
     } else {
       setSyncStatus("error");
@@ -226,11 +252,9 @@ async function loadFromSheets() {
     setSyncStatus("error");
     console.error("Load error:", err);
   }
-  dataLoaded = true;
   renderToday();
 }
 
-// Save a single set to Google Sheets
 async function saveSetToSheets(sessionKey, exerciseId, setIndex, weight, reps) {
   setSyncStatus("saving");
   try {
@@ -239,14 +263,19 @@ async function saveSetToSheets(sessionKey, exerciseId, setIndex, weight, reps) {
       body: JSON.stringify({ action: "logSet", sessionKey, exerciseId, setIndex, weight, reps })
     });
     const data = await res.json();
-    setSyncStatus(data.status === "ok" ? "ok" : "error");
+    if (data.status === "ok") {
+      setSyncStatus("ok");
+      return data.editVersion;
+    } else {
+      setSyncStatus("error");
+      return null;
+    }
   } catch (err) {
     setSyncStatus("error");
-    console.error("Save error:", err);
+    return null;
   }
 }
 
-// Save load overrides to Google Sheets
 async function saveOverridesToSheets() {
   setSyncStatus("saving");
   try {
@@ -256,9 +285,7 @@ async function saveOverridesToSheets() {
     });
     const data = await res.json();
     setSyncStatus(data.status === "ok" ? "ok" : "error");
-  } catch (err) {
-    setSyncStatus("error");
-  }
+  } catch { setSyncStatus("error"); }
 }
 
 function allExercises() {
@@ -274,9 +301,7 @@ function getLoad(exId, defaultLoad) {
 
 function getLastWeekSets(exId, dayId) {
   for (let w = 1; w <= 4; w++) {
-    const d = new Date();
-    d.setDate(d.getDate() - w * 7);
-    const key = d.toISOString().split("T")[0] + "_" + dayId;
+    const key = getSessionKey(dayId, w);
     if (allLogs[key] && allLogs[key][exId] && allLogs[key][exId].some(Boolean)) {
       return allLogs[key][exId].filter(Boolean);
     }
@@ -307,21 +332,43 @@ function lastWeekHTML(lastSets, bw) {
   let inner = !lastSets
     ? '<span class="last-week-none">No data yet — first week!</span>'
     : lastSets.map(s => `<span class="last-week-set">${bw ? 'BW' : s.weight + ' lbs'} × ${s.reps}</span>`).join("");
-  return `<div class="last-week-row"><div class="last-week-label">Last week</div><div class="last-week-sets">${inner}</div></div>`;
+  return `<div class="last-week-row"><div class="last-week-label">Previous week</div><div class="last-week-sets">${inner}</div></div>`;
 }
 
+// ── Read-only set row (last week view) ──
+function renderReadonlySetRow(setIdx, loggedSet, bw) {
+  const w = loggedSet ? (bw ? "BW" : loggedSet.weight) : "—";
+  const r = loggedSet ? loggedSet.reps : "—";
+  return `
+    <div class="set-row-readonly">
+      <div class="set-num done">${setIdx + 1}</div>
+      <div class="set-val">${w}</div>
+      <div class="set-val">${r}</div>
+      <div style="flex:1;text-align:center;font-size:12px;color:#aaa">read only</div>
+    </div>`;
+}
+
+// ── Active set row with locking ──
 function renderSetRow(exId, setIdx, sessionKey, targetLoad, bw) {
   const logged = (allLogs[sessionKey] || {})[exId]?.[setIdx];
   const id = `set_${exId}_${setIdx}`;
   const saved = !!logged;
   const wVal = logged ? (bw ? "" : logged.weight) : (bw ? "" : targetLoad);
   const rVal = logged ? logged.reps : "";
+  const disabled = saved ? "disabled" : "";
+
   return `
     <div class="set-row" id="${id}">
       <div class="set-num ${saved ? 'done' : ''}">${setIdx + 1}</div>
-      ${bw ? `<div class="bw-box">BW</div>` : `<input class="set-input" type="number" id="${id}_w" value="${wVal}" placeholder="lbs">`}
-      <input class="set-input" type="number" id="${id}_r" value="${rVal}" placeholder="reps">
-      <button class="log-btn ${saved ? 'saved' : ''}" id="${id}_btn" onclick="logSet('${exId}',${setIdx},'${sessionKey}',${!!bw})">${saved ? '✓ Saved' : 'Log'}</button>
+      ${bw
+        ? `<div class="bw-box">BW</div>`
+        : `<input class="set-input" type="number" id="${id}_w" value="${wVal}" placeholder="lbs" ${disabled}>`
+      }
+      <input class="set-input" type="number" id="${id}_r" value="${rVal}" placeholder="reps" ${disabled}>
+      ${saved
+        ? `<button class="unlock-btn" onclick="unlockSet('${exId}',${setIdx},'${sessionKey}',${!!bw})">Unlock</button>`
+        : `<button class="log-btn" id="${id}_btn" onclick="logSet('${exId}',${setIdx},'${sessionKey}',${!!bw})">Log</button>`
+      }
     </div>`;
 }
 
@@ -331,22 +378,47 @@ async function logSet(exId, setIdx, sessionKey, bw) {
   if (!r) return;
   const w = bw ? 0 : (parseFloat(document.getElementById(id + "_w")?.value) || 0);
 
-  // Update local state immediately
+  // Update local state
   if (!allLogs[sessionKey]) allLogs[sessionKey] = {};
   if (!allLogs[sessionKey][exId]) allLogs[sessionKey][exId] = [];
-  allLogs[sessionKey][exId][setIdx] = { weight: w, reps: r };
+  allLogs[sessionKey][exId][setIdx] = { weight: w, reps: r, editVersion: 1 };
 
-  // Update UI immediately
-  const row = document.getElementById(id);
-  row.querySelector(".set-num").className = "set-num done";
+  // Update UI — lock the row
   const btn = document.getElementById(id + "_btn");
-  btn.textContent = "Saving...";
-  btn.className = "log-btn saving";
+  if (btn) { btn.textContent = "Saving..."; btn.className = "log-btn saving"; }
 
-  // Sync to Google Sheets
-  await saveSetToSheets(sessionKey, exId, setIdx, w, r);
-  btn.textContent = "✓ Saved";
-  btn.className = "log-btn saved";
+  const newVersion = await saveSetToSheets(sessionKey, exId, setIdx, w, r);
+  if (newVersion) allLogs[sessionKey][exId][setIdx].editVersion = newVersion;
+
+  // Re-render the row in locked state
+  const row = document.getElementById(id);
+  if (row) {
+    row.outerHTML = renderSetRow(exId, setIdx, sessionKey, w, bw);
+  }
+}
+
+function unlockSet(exId, setIdx, sessionKey, bw) {
+  const id = `set_${exId}_${setIdx}`;
+  const logged = (allLogs[sessionKey] || {})[exId]?.[setIdx];
+  const load = logged ? (bw ? 0 : logged.weight) : 0;
+
+  // Remove from local state so it renders as unlocked
+  if (allLogs[sessionKey]?.[exId]) {
+    allLogs[sessionKey][exId][setIdx] = null;
+  }
+
+  // Re-render the row in unlocked state, pre-filled with previous values
+  const row = document.getElementById(id);
+  if (row) {
+    row.outerHTML = renderSetRow(exId, setIdx, sessionKey, logged?.weight || load, bw);
+    // Restore values
+    if (!bw) {
+      const wEl = document.getElementById(id + "_w");
+      if (wEl && logged?.weight) wEl.value = logged.weight;
+    }
+    const rEl = document.getElementById(id + "_r");
+    if (rEl && logged?.reps) rEl.value = logged.reps;
+  }
 }
 
 function toggleCard(id) {
@@ -378,13 +450,23 @@ function cancelEditLoad(exId) {
   document.getElementById("ovr_show_" + exId).style.display = "flex";
 }
 
-function renderExCard(ex, sessionKey, dayId) {
+function renderExCard(ex, sessionKey, dayId, readonly) {
   const load = getLoad(ex.id, ex.load);
   const exLogs = (allLogs[sessionKey] || {})[ex.id] || [];
   const loggedCount = exLogs.filter(Boolean).length;
-  const lastSets = getLastWeekSets(ex.id, dayId);
-  const prog = ex.bw ? null : getProgression(lastSets, ex.repLow, ex.repHigh);
-  const sets = Array.from({ length: ex.sets }, (_, i) => renderSetRow(ex.id, i, sessionKey, load, ex.bw)).join("");
+  const lastSets = readonly ? null : getLastWeekSets(ex.id, dayId);
+  const prog = (ex.bw || readonly) ? null : getProgression(lastSets, ex.repLow, ex.repHigh);
+
+  let sets = "";
+  if (readonly) {
+    sets = Array.from({ length: ex.sets }, (_, i) =>
+      renderReadonlySetRow(i, exLogs[i] || null, ex.bw)
+    ).join("");
+  } else {
+    sets = Array.from({ length: ex.sets }, (_, i) =>
+      renderSetRow(ex.id, i, sessionKey, load, ex.bw)
+    ).join("");
+  }
 
   return `
     <div class="card">
@@ -405,9 +487,9 @@ function renderExCard(ex, sessionKey, dayId) {
         <span class="chevron" id="chev_${ex.id}">▼</span>
       </div>
       <div class="card-body" id="body_${ex.id}" style="display:none">
-        ${lastWeekHTML(lastSets, ex.bw)}
+        ${!readonly ? lastWeekHTML(lastSets, ex.bw) : ''}
         ${ex.note && ex.bw ? `<div class="note-box">${ex.note}</div>` : ''}
-        ${!ex.bw ? `
+        ${!ex.bw && !readonly ? `
           <div class="load-row">
             <span>Target load:</span>
             <div id="ovr_show_${ex.id}" style="display:flex;align-items:center;gap:8px">
@@ -425,13 +507,25 @@ function renderExCard(ex, sessionKey, dayId) {
     </div>`;
 }
 
-function renderCircuitCard(circuit, sessionKey, dayId) {
+function renderCircuitCard(circuit, sessionKey, dayId, readonly) {
   const cid = circuit.name.replace(" ", "_");
   const inner = circuit.exercises.map(ex => {
     const load = getLoad(ex.id, ex.load);
-    const lastSets = getLastWeekSets(ex.id, dayId);
-    const prog = ex.bw ? null : getProgression(lastSets, ex.repLow, ex.repHigh);
-    const sets = Array.from({ length: circuit.rounds }, (_, i) => renderSetRow(ex.id, i, sessionKey, load, ex.bw)).join("");
+    const exLogs = (allLogs[sessionKey] || {})[ex.id] || [];
+    const lastSets = readonly ? null : getLastWeekSets(ex.id, dayId);
+    const prog = (ex.bw || readonly) ? null : getProgression(lastSets, ex.repLow, ex.repHigh);
+
+    let sets = "";
+    if (readonly) {
+      sets = Array.from({ length: circuit.rounds }, (_, i) =>
+        renderReadonlySetRow(i, exLogs[i] || null, ex.bw)
+      ).join("");
+    } else {
+      sets = Array.from({ length: circuit.rounds }, (_, i) =>
+        renderSetRow(ex.id, i, sessionKey, load, ex.bw)
+      ).join("");
+    }
+
     return `
       <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #f0f0ee">
         <div style="display:flex;align-items:center;gap:4px;margin-bottom:4px;flex-wrap:wrap">
@@ -442,7 +536,7 @@ function renderCircuitCard(circuit, sessionKey, dayId) {
         <div style="font-size:13px;color:#888;margin-bottom:8px">
           ${ex.reps} reps${!ex.bw ? ` · <b style="color:#1a1a1a">${load} lbs${ex.note ? ' ' + ex.note : ''}</b>` : ''}
         </div>
-        ${lastWeekHTML(lastSets, ex.bw)}
+        ${!readonly ? lastWeekHTML(lastSets, ex.bw) : ''}
         ${sets}
       </div>`;
   }).join("");
@@ -466,12 +560,14 @@ function renderCircuitCard(circuit, sessionKey, dayId) {
 function renderToday() {
   const todayId = getTodayId();
   const day = PROGRAM.days.find(d => d.id === selectedDay);
-  const sessionKey = getSessionKey(selectedDay);
+  const weekOffset = viewingLastWeek ? 1 : 0;
+  const sessionKey = getSessionKey(selectedDay, weekOffset);
+  const readonly = viewingLastWeek;
 
   const dayBtns = PROGRAM.days.map(d => {
-    const isToday = d.id === todayId;
+    const isToday = d.id === todayId && !viewingLastWeek;
     const isSel = d.id === selectedDay;
-    return `<button class="day-btn ${isSel ? 'selected' : ''}" onclick="selectDay('${d.id}')">${d.label.slice(0,3)}${isToday && !isSel ? '<span class="today-dot"></span>' : ''}</button>`;
+    return `<button class="day-btn ${isSel ? 'selected' : ''}" onclick="selectDay('${d.id}')">${d.label.slice(0,3)}${isToday ? '<span class="today-dot"></span>' : ''}</button>`;
   }).join("");
 
   let content = "";
@@ -480,25 +576,36 @@ function renderToday() {
   } else if (day.run) {
     content = `<div class="info-box"><div class="info-title">🏃 ${day.title}</div><div class="info-text">${day.runNote}</div></div>`;
   } else if (day.circuit) {
-    content = day.circuits.map(c => renderCircuitCard(c, sessionKey, selectedDay)).join("");
+    content = day.circuits.map(c => renderCircuitCard(c, sessionKey, selectedDay, readonly)).join("");
   } else {
-    content = day.exercises.map(ex => renderExCard(ex, sessionKey, selectedDay)).join("");
+    content = day.exercises.map(ex => renderExCard(ex, sessionKey, selectedDay, readonly)).join("");
   }
 
-  const showLegend = !day.rest && !day.run;
+  const showLegend = !day.rest && !day.run && !readonly;
 
   document.getElementById("tab-today").innerHTML = `
+    <div class="week-toggle">
+      <button class="week-toggle-btn ${!viewingLastWeek ? 'active' : ''}" onclick="setWeekView(false)">This week</button>
+      <button class="week-toggle-btn ${viewingLastWeek ? 'active' : ''}" onclick="setWeekView(true)">Last week</button>
+    </div>
     <div class="day-scroll">${dayBtns}</div>
     <div class="session-header">
       <span class="session-title">${day.title}</span>
-      ${selectedDay === todayId ? '<span class="today-badge">Today</span>' : ''}
+      ${selectedDay === todayId && !viewingLastWeek ? '<span class="today-badge">Today</span>' : ''}
+      ${viewingLastWeek ? '<span class="lastweek-badge">Last week</span>' : ''}
     </div>
-    ${showLegend ? `<div class="legend"><div class="legend-item">🟢 Increase weight</div><div class="legend-item">→ Stay the same</div><div class="legend-item">🔴 Drop weight</div></div>` : ''}
+    ${readonly ? '<div class="readonly-banner">Viewing last week — read only</div>' : ''}
+    ${showLegend ? `<div class="legend"><span class="legend-item">🟢 Increase weight &nbsp; → Stay the same &nbsp; 🔴 Drop weight</span></div>` : ''}
     <div class="content">${content}</div>`;
 }
 
 function selectDay(dayId) {
   selectedDay = dayId;
+  renderToday();
+}
+
+function setWeekView(lastWeek) {
+  viewingLastWeek = lastWeek;
   renderToday();
 }
 
@@ -559,7 +666,6 @@ function renderPRs() {
   document.getElementById("tab-prs").innerHTML = '<div class="content">' + html + '</div>';
 }
 
-// Start by loading data from Google Sheets
 loadFromSheets();
 </script>
 </body>
