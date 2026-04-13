@@ -204,6 +204,13 @@ const DAYS = ["sun","mon","tue","wed","thu","fri","sat"];
 function getTodayId() { return DAYS[new Date().getDay()]; }
 function fmtDate(s) { return new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
 
+function localDateStr(d) {
+  // Use local date, not UTC — critical for users outside UTC timezone
+  return d.getFullYear() + '-' +
+    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
+}
+
 function getDateForDay(dayId, weekOffset) {
   const todayIdx = new Date().getDay();
   const targetIdx = DAYS.indexOf(dayId);
@@ -211,7 +218,7 @@ function getDateForDay(dayId, weekOffset) {
   if (daysAgo < 0) daysAgo += 7;
   const d = new Date();
   d.setDate(d.getDate() - daysAgo - (weekOffset || 0) * 7);
-  return d.toISOString().split("T")[0];
+  return localDateStr(d);
 }
 
 function getSessionKey(dayId, weekOffset) {
